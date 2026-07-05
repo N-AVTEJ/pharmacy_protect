@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Medicines - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-capsule"></i> Medicines</h2>
+    <div>
+        <a href="{{ url_for('add_medicine') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add Medicine
+        </a>
+    </div>
+</div>
+
+<!-- Search and Filter -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" action="{{ url_for('medicines') }}" class="row g-3">
+            <div class="col-md-4">
+                <label for="search" class="form-label">Search Medicine</label>
+                <input type="text" class="form-control" id="search" name="search" 
+                       placeholder="Enter medicine name..." value="{{ request.args.get('search', '') }}">
+            </div>
+            <div class="col-md-3">
+                <label for="category" class="form-label">Category</label>
+                <select class="form-select" id="category" name="category">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}" {% if request.args.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="stock_filter" class="form-label">Stock Status</label>
+                <select class="form-select" id="stock_filter" name="stock_filter">
+                    <option value="">All</option>
+                    <option value="low" {% if request.args.get('stock_filter') == 'low' %}selected{% endif %}>Low Stock</option>
+                    <option value="out" {% if request.args.get('stock_filter') == 'out' %}selected{% endif %}>Out of Stock</option>
+                    <option value="expiring" {% if request.args.get('stock_filter') == 'expiring' %}selected{% endif %}>Expiring Soon</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary me-2">
+                    <i class="bi bi-search"></i> Search
+                </button>
+                <a href="{{ url_for('medicines') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-clockwise"></i> Reset
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Expiry Date</th>
+                        <th>Supplier</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if medicines %}
+                        {% for medicine in medicines %}
+                        <tr>
+                            <td>{{ medicine.Med_ID }}</td>
+                            <td>{{ medicine.Name }}</td>
+                            <td>{{ medicine.Category }}</td>
+                            <td>₹{{ "%.2f"|format(medicine.Price) }}</td>
+                            <td>
+                                <span class="badge {% if medicine.Stock < 10 %}bg-warning{% elif medicine.Stock == 0 %}bg-danger{% else %}bg-success{% endif %}">
+                                    {{ medicine.Stock }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if medicine.Expiry_Date < today %}
+                                    <span class="text-danger">{{ medicine.Expiry_Date }}</span>
+                                {% else %}
+                                    {{ medicine.Expiry_Date }}
+                                {% endif %}
+                            </td>
+                            <td>{{ medicine.Supplier_Name }}</td>
+                            <td>
+                                <a href="{{ url_for('edit_medicine', med_id=medicine.Med_ID) }}" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                {% if session.role == 'admin' %}
+                                <a href="{{ url_for('delete_medicine', med_id=medicine.Med_ID) }}" 
+                                   class="btn btn-sm btn-danger" 
+                                   onclick="return confirm('Are you sure?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">
+                                <i class="bi bi-info-circle"></i> No medicines found. <a href="{{ url_for('add_medicine') }}">Add a new medicine</a> to get started.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

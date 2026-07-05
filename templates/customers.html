@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Customers - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-people"></i> Customers</h2>
+    <a href="{{ url_for('add_customer') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add Customer
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if customers %}
+                        {% for customer in customers %}
+                        <tr>
+                            <td>{{ customer.Customer_ID }}</td>
+                            <td>{{ customer.Name }}</td>
+                            <td>{{ customer.Phone }}</td>
+                            <td>{{ customer.Email or '-' }}</td>
+                            <td>{{ customer.Address or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                <i class="bi bi-info-circle"></i> No customers found. <a href="{{ url_for('add_customer') }}">Add a new customer</a> to get started.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

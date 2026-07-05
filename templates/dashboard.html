@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<style>
+    .dashboard-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+    }
+    .dashboard-hero h2 {
+        color: white;
+        margin: 0;
+    }
+    .stat-card h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 10px 0;
+    }
+    .stat-card h6 {
+        opacity: 0.9;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+    .stat-card small {
+        opacity: 0.8;
+        font-size: 0.85rem;
+    }
+    .stat-card a {
+        color: white;
+        text-decoration: underline;
+    }
+</style>
+
+<div class="dashboard-hero">
+    <h2><i class="bi bi-speedometer2"></i> Dashboard</h2>
+    <p class="mb-0" style="opacity: 0.9;">Welcome back! Here's your pharmacy overview</p>
+</div>
+
+<!-- Quick Stats Row 1 -->
+<div class="row mb-4">
+    <div class="col-md-2">
+        <div class="stat-card primary">
+            <h6>Total Medicines</h6>
+            <h3>{{ stats.total_medicines }}</h3>
+            <small><a href="{{ url_for('medicines') }}" class="text-white">View All</a></small>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="stat-card warning">
+            <h6>Low Stock</h6>
+            <h3>{{ stats.low_stock }}</h3>
+            <small><a href="{{ url_for('low_stock') }}" class="text-white">View Details</a></small>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="stat-card danger">
+            <h6>Expired</h6>
+            <h3>{{ stats.expired }}</h3>
+            <small><a href="{{ url_for('expired_medicines') }}" class="text-white">View Details</a></small>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="stat-card success">
+            <h6>Today's Sales</h6>
+            <h3>₹{{ "%.0f"|format(stats.today_sales) }}</h3>
+            <small>{{ stats.total_customers }} Customers</small>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="stat-card info">
+            <h6>This Week</h6>
+            <h3>₹{{ "%.0f"|format(stats.week_sales) }}</h3>
+            <small>7 Days Sales</small>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="stat-card primary">
+            <h6>This Month</h6>
+            <h3>₹{{ "%.0f"|format(stats.month_sales) }}</h3>
+            <small>Monthly Sales</small>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Stats Row 2 -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <div class="card-body">
+                <h6 style="opacity: 0.9;">Total Customers</h6>
+                <h3 style="color: white; font-size: 2rem; font-weight: 700;">{{ stats.total_customers }}</h3>
+                <a href="{{ url_for('customers') }}" class="btn btn-sm btn-light mt-2">View All</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+            <div class="card-body">
+                <h6 style="opacity: 0.9;">Total Suppliers</h6>
+                <h3 style="color: white; font-size: 2rem; font-weight: 700;">{{ stats.total_suppliers }}</h3>
+                <a href="{{ url_for('suppliers') }}" class="btn btn-sm btn-light mt-2">View All</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white;">
+            <div class="card-body">
+                <h6 style="opacity: 0.9;">Inventory Value</h6>
+                <h3 style="color: white; font-size: 2rem; font-weight: 700;">₹{{ "%.0f"|format(stats.inventory_value) }}</h3>
+                <small style="opacity: 0.8;">Total stock value</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+            <div class="card-body">
+                <h6 style="opacity: 0.9;">Quick Actions</h6>
+                <div class="d-grid gap-2 mt-2">
+                    <a href="{{ url_for('billing') }}" class="btn btn-sm btn-light">New Sale</a>
+                    <a href="{{ url_for('add_purchase') }}" class="btn btn-sm btn-light">Add Purchase</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Sales -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="bi bi-cart-check"></i> Recent Sales</h5>
+                <a href="{{ url_for('sales') }}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-sm table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Medicine</th>
+                                <th>Customer</th>
+                                <th>Qty</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sale in recent_sales %}
+                            <tr>
+                                <td>{{ sale.Date }}</td>
+                                <td>{{ sale.Medicine }}</td>
+                                <td>{{ sale.Customer }}</td>
+                                <td>{{ sale.Qty }}</td>
+                                <td><strong>₹{{ "%.2f"|format(sale.Total_Price) }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expiring Soon -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="bi bi-exclamation-triangle"></i> Expiring Soon (30 days)</h5>
+                <a href="{{ url_for('expired_medicines') }}" class="btn btn-sm btn-outline-warning">View All</a>
+            </div>
+            <div class="card-body">
+                <div class="list-group" style="max-height: 400px; overflow-y: auto;">
+                    {% if expiring_soon %}
+                        {% for med in expiring_soon %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <strong>{{ med.Name }}</strong><br>
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar"></i> Expires: {{ med.Expiry_Date }} 
+                                        ({{ med.Days_Left }} days left)
+                                    </small><br>
+                                    <small><i class="bi bi-box"></i> Stock: {{ med.Stock }} units</small>
+                                </div>
+                                {% if med.Days_Left <= 7 %}
+                                    <span class="badge bg-danger">Urgent</span>
+                                {% elif med.Days_Left <= 15 %}
+                                    <span class="badge bg-warning">Soon</span>
+                                {% else %}
+                                    <span class="badge bg-info">30 Days</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center text-muted py-3">
+                            <i class="bi bi-check-circle" style="font-size: 2rem;"></i>
+                            <p class="mt-2">No medicines expiring soon!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analytics Row -->
+<div class="row">
+    <!-- Top Selling Medicines -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-trophy"></i> Top Selling Medicines (Last 30 Days)</h5>
+            </div>
+            <div class="card-body">
+                {% if top_medicines %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Medicine</th>
+                                    <th>Qty Sold</th>
+                                    <th>Revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for med in top_medicines %}
+                                <tr>
+                                    <td><span class="badge bg-primary">{{ loop.index }}</span></td>
+                                    <td>{{ med.Name }}</td>
+                                    <td>{{ med.Total_Qty }}</td>
+                                    <td><strong>₹{{ "%.2f"|format(med.Total_Revenue) }}</strong></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No sales data available</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Customers -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-people"></i> Top Customers (Last 30 Days)</h5>
+            </div>
+            <div class="card-body">
+                {% if top_customers %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Customer</th>
+                                    <th>Purchases</th>
+                                    <th>Total Spent</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for customer in top_customers %}
+                                <tr>
+                                    <td><span class="badge bg-success">{{ loop.index }}</span></td>
+                                    <td>{{ customer.Name }}</td>
+                                    <td>{{ customer.Purchase_Count }}</td>
+                                    <td><strong>₹{{ "%.2f"|format(customer.Total_Spent) }}</strong></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No customer data available</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sales by Category -->
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-pie-chart"></i> Sales by Category (Last 30 Days)</h5>
+            </div>
+            <div class="card-body">
+                {% if sales_by_category %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Revenue</th>
+                                    <th>Quantity Sold</th>
+                                    <th>Progress</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% set max_revenue = sales_by_category[0].Revenue if sales_by_category else 1 %}
+                                {% for cat in sales_by_category %}
+                                <tr>
+                                    <td><strong>{{ cat.Category }}</strong></td>
+                                    <td>₹{{ "%.2f"|format(cat.Revenue) }}</td>
+                                    <td>{{ cat.Quantity }} units</td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" role="progressbar" 
+                                                 style="width: {{ (cat.Revenue / max_revenue * 100)|round }}%"
+                                                 aria-valuenow="{{ cat.Revenue }}" 
+                                                 aria-valuemin="0" 
+                                                 aria-valuemax="{{ max_revenue }}">
+                                                {{ (cat.Revenue / max_revenue * 100)|round }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No category sales data available</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

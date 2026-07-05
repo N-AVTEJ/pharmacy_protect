@@ -1,0 +1,121 @@
+{% extends "customer_base.html" %}
+
+{% block title %}Search Medicines - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-search"></i> Search Medicines</h2>
+        <div>
+            <a href="{{ url_for('customer_dashboard') }}" class="btn btn-secondary me-2">
+                <i class="bi bi-house"></i> Dashboard
+            </a>
+            <a href="{{ url_for('customer_logout') }}" class="btn btn-outline-danger">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Search Form -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('customer_search') }}">
+                <div class="row">
+                    <div class="col-md-10">
+                        <input type="text" class="form-control form-control-lg" 
+                               name="search" placeholder="Enter medicine/tablet name (e.g., Paracetamol, Amoxicillin)" 
+                               value="{{ search_query }}" required>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Search Results -->
+    {% if search_query %}
+        {% if medicines %}
+            <div class="alert alert-success">
+                <i class="bi bi-check-circle"></i> Found {{ medicines|length }} medicine(s) available
+            </div>
+
+            <div class="row">
+                {% for medicine in medicines %}
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">
+                                <i class="bi bi-capsule"></i> {{ medicine.Name }}
+                            </h5>
+                            <p class="text-muted mb-2">
+                                <i class="bi bi-tag"></i> Category: {{ medicine.Category }}
+                            </p>
+                            
+                            <div class="mb-3">
+                                <span class="badge bg-success fs-6">
+                                    <i class="bi bi-currency-rupee"></i> ₹{{ "%.2f"|format(medicine.Price) }}
+                                </span>
+                                <span class="badge bg-info fs-6 ms-2">
+                                    <i class="bi bi-box"></i> Stock: {{ medicine.Stock }}
+                                </span>
+                                {% if medicine.Expiry_Date %}
+                                    {% if medicine.Days_Until_Expiry <= 30 %}
+                                        <span class="badge bg-danger fs-6 ms-2">
+                                            <i class="bi bi-exclamation-triangle"></i> Expires in {{ medicine.Days_Until_Expiry }} days ({{ medicine.Expiry_Date }})
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-success fs-6 ms-2">
+                                            <i class="bi bi-check-circle"></i> Valid until {{ medicine.Expiry_Date }} ({{ medicine.Days_Until_Expiry }} days)
+                                        </span>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+
+                            <hr>
+                            
+                            <h6 class="text-success">
+                                <i class="bi bi-shop"></i> Available at Pharmacy Store:
+                            </h6>
+                            <div class="bg-light p-3 rounded">
+                                <p class="mb-1"><strong><i class="bi bi-building"></i> {{ medicine.Supplier_Name }}</strong></p>
+                                <p class="mb-1 text-muted">
+                                    <i class="bi bi-geo-alt-fill"></i> {{ medicine.Supplier_Address }}
+                                </p>
+                                <p class="mb-0">
+                                    <a href="tel:{{ medicine.Supplier_Contact }}" class="text-decoration-none">
+                                        <i class="bi bi-telephone-fill"></i> {{ medicine.Supplier_Contact }}
+                                    </a>
+                                </p>
+                            </div>
+                            <div class="mt-3">
+                                <a href="{{ url_for('customer_medicine_detail', med_id=medicine.Med_ID) }}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-info-circle"></i> View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle"></i> No medicines found matching "{{ search_query }}"
+                <br><small>Try searching with a different name or check the spelling.</small>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-search" style="font-size: 4rem; color: #667eea;"></i>
+                <h4 class="mt-3">Search for Medicines</h4>
+                <p class="text-muted">Enter a medicine name above to find which stores have it available</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+

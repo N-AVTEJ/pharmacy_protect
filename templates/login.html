@@ -1,0 +1,494 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Login - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        min-height: 100vh;
+        background: 
+            linear-gradient(135deg, rgba(33, 150, 243, 0.05) 0%, rgba(25, 118, 210, 0.05) 100%),
+            repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 50px,
+                rgba(33, 150, 243, 0.02) 50px,
+                rgba(33, 150, 243, 0.02) 52px
+            ),
+            #f5f5f5;
+        background-size: 100% 100%, 100px 100px, 100% 100%;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            radial-gradient(circle at 20% 30%, rgba(33, 150, 243, 0.08) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(25, 118, 210, 0.08) 0%, transparent 50%),
+            url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232196f3' fill-opacity='0.03'%3E%3Cpath d='M30 30c0-8.284-6.716-15-15-15s-15 6.716-15 15 6.716 15 15 15 15-6.716 15-15zm15 0c0-8.284-6.716-15-15-15s-15 6.716-15 15 6.716 15 15 15 15-6.716 15-15z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        background-size: 100% 100%, 100% 100%, 60px 60px;
+        pointer-events: none;
+        z-index: 0;
+    }
+    /* Scrolling Background Text Animation */
+    .scrolling-bg-text {
+        position: fixed;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+        white-space: nowrap;
+        overflow: hidden;
+        z-index: 0;
+        pointer-events: none;
+    }
+    .scrolling-bg-text-content {
+        display: inline-block;
+        font-size: 12vw;
+        font-weight: 900;
+        color: rgba(13, 71, 161, 0.15);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        animation: scrollText 30s linear infinite;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        text-shadow: 0 2px 4px rgba(13, 71, 161, 0.1);
+    }
+    /* Duplicate text for seamless loop */
+    .scrolling-bg-text-content::after {
+        content: ' Smart AI-Powered Pharmacy Management ';
+        display: inline-block;
+        padding-left: 100px;
+    }
+    @keyframes scrollText {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+    /* Responsive font size */
+    @media (min-width: 768px) {
+        .scrolling-bg-text-content {
+            font-size: 8vw;
+        }
+    }
+    @media (min-width: 1200px) {
+        .scrolling-bg-text-content {
+            font-size: 6vw;
+        }
+    }
+    .header-section,
+    .login-container {
+        position: relative;
+        z-index: 10;
+    }
+    .header-section {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .header-icon {
+        font-size: 2rem;
+        color: #64b5f6;
+        margin-bottom: 10px;
+    }
+    .header-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #000;
+        margin: 0;
+    }
+    .login-container {
+        width: 100%;
+        max-width: 500px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+    .login-form-section {
+        padding: 30px;
+    }
+    .nav-tabs {
+        border-bottom: 2px solid #e0e0e0;
+        margin-bottom: 30px;
+        display: flex;
+        gap: 0;
+    }
+    .nav-tabs .nav-item {
+        flex: 1;
+    }
+    .nav-tabs .nav-link {
+        border: none;
+        border-radius: 0;
+        padding: 12px 20px;
+        color: #757575;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 500;
+    }
+    .nav-tabs .nav-link.active {
+        background: #2196f3;
+        color: white;
+        border-bottom: 2px solid #2196f3;
+    }
+    .nav-tabs .nav-link:not(.active):hover {
+        background: #f5f5f5;
+        color: #2196f3;
+    }
+    .login-title {
+        display: none;
+    }
+    .login-subtitle {
+        display: none;
+    }
+    .highlighted-caption {
+        display: none;
+    }
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #000;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+    .input-group {
+        position: relative;
+        margin-bottom: 20px;
+    }
+    .input-icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #757575;
+        font-size: 1.1rem;
+        z-index: 2;
+        pointer-events: none;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+        opacity: 1;
+        visibility: visible;
+    }
+    /* Hide icon when input is focused or has value */
+    .input-field:focus ~ .input-icon {
+        opacity: 0;
+        visibility: hidden;
+    }
+    .input-field:not(:placeholder-shown) ~ .input-icon {
+        opacity: 0;
+        visibility: hidden;
+    }
+    .input-field {
+        width: 100%;
+        padding: 12px 16px 12px 44px;
+        text-align: left;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+    }
+    .input-field:focus {
+        border-color: #2196f3;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+    }
+    .input-field::placeholder {
+        color: #9e9e9e;
+    }
+    .password-toggle {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #757575;
+        cursor: pointer;
+        font-size: 1.1rem;
+        z-index: 3;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .password-toggle:hover {
+        color: #2196f3;
+    }
+    .forgot-link {
+        text-align: right;
+        margin-bottom: 24px;
+    }
+    .forgot-link a {
+        color: #2196f3;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+    .forgot-link a:hover {
+        text-decoration: underline;
+    }
+    .login-btn {
+        width: 100%;
+        padding: 12px;
+        background: #2196f3;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .login-btn:hover {
+        background: #1976d2;
+    }
+    .login-btn:active {
+        transform: scale(0.98);
+    }
+    .register-toggle {
+        margin-top: 24px;
+        text-align: center;
+        color: #616161;
+        font-size: 0.95rem;
+    }
+    .register-toggle a {
+        color: #2196f3;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .register-toggle a:hover {
+        text-decoration: underline;
+    }
+    .illustration-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: white;
+        padding: 40px;
+    }
+    .illustration-content h3 {
+        font-size: 2rem;
+        margin-bottom: 16px;
+        font-weight: 700;
+    }
+    .illustration-content p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+    .pharmacy-icon {
+        font-size: 8rem;
+        margin-bottom: 20px;
+        opacity: 0.9;
+    }
+    .demo-credentials {
+        margin-top: 20px;
+        padding: 0;
+        font-size: 0.9rem;
+        color: #000;
+    }
+    .demo-credentials strong {
+        color: #000;
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+    }
+    .demo-credentials code {
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        color: #d32f2f;
+        font-size: 0.9rem;
+        font-family: 'Courier New', monospace;
+        font-weight: 600;
+    }
+    .info-links {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+    }
+    .info-links a {
+        color: #2196f3;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .info-links a:hover {
+        text-decoration: underline;
+    }
+    .info-links a i {
+        font-size: 1rem;
+    }
+    .login-illustration-section {
+        display: none;
+    }
+    .wave-separator {
+        display: none;
+    }
+    @media (max-width: 768px) {
+        .login-form-section {
+            padding: 25px 20px;
+        }
+    }
+</style>
+
+<!-- Scrolling Background Text -->
+<div class="scrolling-bg-text">
+    <div class="scrolling-bg-text-content">Smart AI-Powered Pharmacy Management</div>
+</div>
+
+<div class="header-section">
+    <div class="header-icon">
+        <i class="bi bi-capsule"></i>
+    </div>
+    <h1 class="header-title">Smart AI-Powered Pharmacy Management</h1>
+                    </div>
+                    
+<div class="login-container">
+    <div class="login-form-section">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert" style="margin-bottom: 20px;">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                    
+                    <!-- Tabs -->
+        <ul class="nav nav-tabs" id="authTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab">
+                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button" role="tab">
+                                <i class="bi bi-person-plus"></i> Register
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <!-- Tab Content -->
+                    <div class="tab-content" id="authTabsContent">
+                        <!-- Login Tab -->
+                        <div class="tab-pane fade show active" id="login" role="tabpanel">
+                <form id="login-form" method="POST" action="{{ url_for('login') }}">
+                    <div class="input-group">
+                                    <label for="username" class="form-label">Username</label>
+                        <input type="text" class="input-field" id="username" name="username" placeholder="Username or email" required>
+                        <span class="input-icon"><i class="bi bi-person"></i></span>
+                                </div>
+                    
+                    <div class="input-group">
+                                    <label for="password" class="form-label">Password</label>
+                        <input type="password" class="input-field" id="password" name="password" placeholder="password" required>
+                        <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                            <i class="bi bi-eye" id="password-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="forgot-link">
+                        <a href="#" onclick="return false;">Forgot?</a>
+                                </div>
+                    
+                    <button type="submit" class="login-btn">
+                                    <i class="bi bi-box-arrow-in-right"></i> Login
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Register Tab -->
+                        <div class="tab-pane fade" id="register" role="tabpanel">
+                <form id="register-form" method="POST" action="{{ url_for('register') }}">
+                    <div class="input-group">
+                                    <label for="reg_username" class="form-label">Username</label>
+                        <input type="text" class="input-field" id="reg_username" name="username" placeholder="Username" required>
+                        <span class="input-icon"><i class="bi bi-person"></i></span>
+                                </div>
+                    
+                    <div class="input-group">
+                                    <label for="reg_password" class="form-label">Password</label>
+                        <input type="password" class="input-field" id="reg_password" name="password" placeholder="password" required>
+                        <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
+                        <button type="button" class="password-toggle" onclick="togglePassword('reg_password')">
+                            <i class="bi bi-eye" id="reg_password-eye"></i>
+                        </button>
+                                </div>
+                    
+                    <div class="input-group">
+                                    <label for="reg_role" class="form-label">Role</label>
+                        <select class="input-field" id="reg_role" name="role" required style="padding-left: 16px;">
+                                        <option value="staff" selected>Staff</option>
+                                        <option value="admin">Admin</option>
+                                    </select>
+                                </div>
+                    
+                    <button type="submit" class="login-btn">
+                                    <i class="bi bi-person-plus"></i> Register
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+        <div class="demo-credentials">
+            <strong>Default Credentials:</strong>
+            Username: <code>admin</code> | Password: <code>admin123</code><br>
+            Username: <code>staff1</code> | Password: <code>staff123</code>
+                </div>
+
+        <div class="info-links">
+            <a href="/check-db" target="_blank">
+                <i class="bi bi-info-circle"></i> Check Database Status
+            </a>
+            <a href="{{ url_for('customer_login') }}">
+                <i class="bi bi-person"></i> Customer Login Portal
+            </a>
+            </div>
+        </div>
+    </div>
+
+<script>
+    function togglePassword(fieldId) {
+        const field = document.getElementById(fieldId);
+        const eye = document.getElementById(fieldId + '-eye');
+        if (field.type === 'password') {
+            field.type = 'text';
+            eye.classList.remove('bi-eye');
+            eye.classList.add('bi-eye-slash');
+        } else {
+            field.type = 'password';
+            eye.classList.remove('bi-eye-slash');
+            eye.classList.add('bi-eye');
+        }
+    }
+
+</script>
+{% endblock %}

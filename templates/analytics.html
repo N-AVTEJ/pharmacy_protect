@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<style>
+    .analytics-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+    }
+    .analytics-hero h2 {
+        color: white;
+        margin: 0;
+    }
+    .highlight-card {
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        transition: transform 0.3s ease;
+        border: none;
+        overflow: hidden;
+    }
+    .highlight-card:hover {
+        transform: translateY(-4px);
+    }
+    .highlight-card .card-header {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        padding: 20px;
+        border: none;
+    }
+    .category-card .card-header {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+    .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: #6c757d;
+    }
+    .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 16px;
+        opacity: 0.5;
+    }
+    .table {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .table thead {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+</style>
+
+<div class="analytics-hero">
+    <h2><i class="bi bi-graph-up-arrow"></i> Analytics & Insights</h2>
+    <p class="mb-0" style="opacity: 0.9;">Comprehensive pharmacy performance metrics and trends</p>
+</div>
+
+<!-- Monthly Sales Trend -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card highlight-card">
+            <div class="card-header">
+                <h5><i class="bi bi-calendar-month"></i> Monthly Sales Trend (Last 6 Months)</h5>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                {% if data.monthly_trend %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th><strong>Month</strong></th>
+                                    <th><strong>Revenue</strong></th>
+                                    <th><strong>Transactions</strong></th>
+                                    <th><strong>Quantity Sold</strong></th>
+                                    <th><strong>Average per Transaction</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for month in data.monthly_trend %}
+                                <tr>
+                                    <td><strong>{{ month.Month }}</strong></td>
+                                    <td><span class="badge bg-success">₹{{ "%.2f"|format(month.Revenue) }}</span></td>
+                                    <td>{{ month.Transactions }}</td>
+                                    <td>{{ month.Total_Qty }} units</td>
+                                    <td>₹{{ "%.2f"|format(month.Revenue / month.Transactions if month.Transactions > 0 else 0) }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="bi bi-graph-down"></i>
+                        <h5>No sales data available</h5>
+                        <p>Start making sales to see monthly trends and analytics</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Category Performance -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card highlight-card category-card">
+            <div class="card-header">
+                <h5><i class="bi bi-tags"></i> Category Performance (Last 30 Days)</h5>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                {% if data.category_performance %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th><strong>Category</strong></th>
+                                    <th><strong>Sales</strong></th>
+                                    <th><strong>Revenue</strong></th>
+                                    <th><strong>Qty Sold</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cat in data.category_performance %}
+                                <tr>
+                                    <td><strong>{{ cat.Category }}</strong></td>
+                                    <td><span class="badge bg-info">{{ cat.Sales_Count }}</span></td>
+                                    <td><span class="badge bg-success">₹{{ "%.2f"|format(cat.Revenue) }}</span></td>
+                                    <td>{{ cat.Quantity_Sold }} units</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="bi bi-tags"></i>
+                        <h5>No category data</h5>
+                        <p>Category performance will appear here once you have sales data</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Segmentation -->
+    <div class="col-md-6">
+        <div class="card highlight-card">
+            <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h5><i class="bi bi-people"></i> Customer Segmentation</h5>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                {% if data.customer_segments %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th><strong>Segment</strong></th>
+                                    <th><strong>Customers</strong></th>
+                                    <th><strong>Total Revenue</strong></th>
+                                    <th><strong>Avg Spending</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for segment in data.customer_segments %}
+                                <tr>
+                                    <td>
+                                        {% if segment.Segment == 'Premium' %}
+                                            <span class="badge bg-success">{{ segment.Segment }}</span>
+                                        {% elif segment.Segment == 'Regular' %}
+                                            <span class="badge bg-info">{{ segment.Segment }}</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">{{ segment.Segment }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ segment.Customer_Count }}</td>
+                                    <td><span class="badge bg-success">₹{{ "%.2f"|format(segment.Total_Revenue) }}</span></td>
+                                    <td>₹{{ "%.2f"|format(segment.Avg_Spending) }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="bi bi-people"></i>
+                        <h5>No customer data</h5>
+                        <p>Customer segmentation will appear here</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Supplier Performance -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card highlight-card">
+            <div class="card-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <h5><i class="bi bi-truck"></i> Supplier Performance</h5>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                {% if data.supplier_performance %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th><strong>Supplier</strong></th>
+                                    <th><strong>Medicines</strong></th>
+                                    <th><strong>Inventory Value</strong></th>
+                                    <th><strong>Purchases</strong></th>
+                                    <th><strong>Purchase Value</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for supplier in data.supplier_performance %}
+                                <tr>
+                                    <td><strong>{{ supplier.Supplier_Name }}</strong></td>
+                                    <td>{{ supplier.Medicine_Count }}</td>
+                                    <td><span class="badge bg-info">₹{{ "%.2f"|format(supplier.Inventory_Value or 0) }}</span></td>
+                                    <td>{{ supplier.Purchase_Count or 0 }}</td>
+                                    <td><span class="badge bg-success">₹{{ "%.2f"|format(supplier.Purchase_Value or 0) }}</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="bi bi-truck"></i>
+                        <h5>No supplier data</h5>
+                        <p>Supplier performance metrics will appear here</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stock Analysis -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card highlight-card">
+            <div class="card-header" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <h5><i class="bi bi-box-seam"></i> Stock Analysis</h5>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                {% if data.stock_analysis %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th><strong>Stock Status</strong></th>
+                                    <th><strong>Medicine Count</strong></th>
+                                    <th><strong>Total Value</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for stock in data.stock_analysis %}
+                                <tr>
+                                    <td>
+                                        {% if stock.Stock_Status == 'Out of Stock' %}
+                                            <span class="badge bg-danger">{{ stock.Stock_Status }}</span>
+                                        {% elif stock.Stock_Status == 'Low Stock' %}
+                                            <span class="badge bg-warning">{{ stock.Stock_Status }}</span>
+                                        {% elif stock.Stock_Status == 'Medium Stock' %}
+                                            <span class="badge bg-info">{{ stock.Stock_Status }}</span>
+                                        {% else %}
+                                            <span class="badge bg-success">{{ stock.Stock_Status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ stock.Medicine_Count }}</td>
+                                    <td><span class="badge bg-success">₹{{ "%.2f"|format(stock.Value or 0) }}</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="bi bi-box-seam"></i>
+                        <h5>No stock data</h5>
+                        <p>Stock analysis will appear here</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="{{ url_for('dashboard') }}" class="btn btn-secondary mt-3" style="border-radius: 10px; padding: 12px 24px;">
+    <i class="bi bi-arrow-left"></i> Back to Dashboard
+</a>
+{% endblock %}
+
+

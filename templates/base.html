@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart AI-Powered Pharmacy Management{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .sidebar a.active {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        .main-content {
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .stat-card {
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+        }
+        .stat-card.primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .stat-card.success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; }
+        .stat-card.warning { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .stat-card.info { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
+        .stat-card.danger { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; }
+        .card {
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 24px;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 16px 16px 0 0 !important;
+            padding: 16px 20px;
+            border: none;
+        }
+        .card-header h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+        h2 {
+            color: #2d3748;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        /* Hide sidebar on login pages */
+        body:has(.login-container) .sidebar,
+        body:has(.login-container) .container-fluid {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    {% if session.user_id and request.endpoint not in ['login', 'customer_login', 'register', 'customer_register'] %}
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-2 sidebar">
+                <div class="p-3">
+                    <h4><i class="bi bi-capsule"></i> Smart AI Pharmacy</h4>
+                    <hr>
+                    <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                    <a href="{{ url_for('medicines') }}" class="{% if request.endpoint == 'medicines' %}active{% endif %}">
+                        <i class="bi bi-capsule"></i> Medicines
+                    </a>
+                    <a href="{{ url_for('suppliers') }}" class="{% if request.endpoint == 'suppliers' %}active{% endif %}">
+                        <i class="bi bi-truck"></i> Suppliers
+                    </a>
+                    <a href="{{ url_for('customers') }}" class="{% if request.endpoint == 'customers' %}active{% endif %}">
+                        <i class="bi bi-people"></i> Customers
+                    </a>
+                    <a href="{{ url_for('sales') }}" class="{% if request.endpoint == 'sales' %}active{% endif %}">
+                        <i class="bi bi-cart-check"></i> Sales
+                    </a>
+                    <a href="{{ url_for('purchase') }}" class="{% if request.endpoint == 'purchase' %}active{% endif %}">
+                        <i class="bi bi-bag-plus"></i> Purchases
+                    </a>
+                    <a href="{{ url_for('reports') }}" class="{% if request.endpoint == 'reports' %}active{% endif %}">
+                        <i class="bi bi-graph-up"></i> Reports
+                    </a>
+                    <a href="{{ url_for('analytics') }}" class="{% if request.endpoint == 'analytics' %}active{% endif %}">
+                        <i class="bi bi-graph-up-arrow"></i> Analytics
+                    </a>
+                    <hr>
+                    <a href="{{ url_for('logout') }}">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </nav>
+            <main class="col-md-10 main-content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+    {% else %}
+        {% if request.endpoint not in ['login', 'customer_login', 'register', 'customer_register'] %}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% endif %}
+    {% endif %}
+                {% block content %}{% endblock %}
+    {% if session.user_id and request.endpoint not in ['login', 'customer_login', 'register', 'customer_register'] %}
+            </main>
+        </div>
+    </div>
+    {% endif %}
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Ensure tables display data correctly
+        document.addEventListener('DOMContentLoaded', function() {
+            // Remove any unwanted filter inputs added by browser extensions
+            const tables = document.querySelectorAll('table');
+            tables.forEach(table => {
+                // Check if table has data rows
+                const tbody = table.querySelector('tbody');
+                if (tbody) {
+                    const rows = tbody.querySelectorAll('tr');
+                    // If no data rows exist, ensure empty state message is visible
+                    if (rows.length === 0 || (rows.length === 1 && rows[0].querySelector('.text-muted'))) {
+                        // Table is empty - this is expected if no data
+                        console.log('Table is empty - no data to display');
+                    }
+                }
+            });
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
+

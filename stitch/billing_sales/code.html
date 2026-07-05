@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClinicalSanctuary | Pharmacy Sales Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#6ffbbe",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary-fixed": "#d8e3fb",
+                    "on-secondary-fixed": "#111c2d",
+                    "on-primary-container": "#f4fffc",
+                    "surface-variant": "#e0e3e5",
+                    "background": "#f7f9fb",
+                    "inverse-primary": "#6bd8cb",
+                    "outline": "#6d7a77",
+                    "surface-container": "#eceef0",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#89f5e7",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-tertiary-fixed": "#002113",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "tertiary-container": "#00855b",
+                    "surface-dim": "#d8dadc",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "outline-variant": "#bcc9c6",
+                    "surface-tint": "#006a61",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "on-surface": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#3d4947",
+                    "surface-container-high": "#e6e8ea",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary-container": "#586377",
+                    "primary": "#00685f",
+                    "primary-container": "#008378",
+                    "surface": "#f7f9fb",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-container": "#f5fff6",
+                    "on-background": "#191c1e",
+                    "tertiary": "#006947",
+                    "on-primary-fixed-variant": "#005049",
+                    "secondary": "#545f73",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#00201d",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-container": "#d5e0f8",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#4edea3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-72 p-6 flex flex-col gap-4 bg-white/80 dark:bg-[#191c1e]/80 backdrop-blur-2xl shadow-[0_16px_48px_rgba(25,28,30,0.06)] rounded-r-3xl z-50">
+<div class="flex flex-col gap-1 mb-8">
+<span class="text-xl font-bold text-teal-600 font-headline">ClinicalSanctuary</span>
+</div>
+<div class="flex items-center gap-4 mb-10 p-2">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-primary-fixed">
+<img alt="Admin" class="w-full h-full object-cover" data-alt="professional portrait of a chief pharmacist in a clean white medical lab coat with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApTyxv0zekfwtAbfmDXaWf_Zt2YPw1p0aytDC-kXC9IJqh1Nebhk3s7KjHWGkpg0mqBClHiMdE6ZVd03epJDyJFbfzyv6dfZqjEetbadqY_q_1AdRe46-TQXgEaSyRwmFeDjNbYd4C-O51HX5Ewz96SJhesLJjgGOkp4hz6u4rrDD92qMdn0bLRGzBMNNW9Q7gHYUa2VAcW85yfbp04gv01Etz4wdTOLLNWjh3XkQ4sv88w3U5TvnKEPwEgCrl4dNcQnZu_VylR8y_"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold font-headline">Clinical Admin</span>
+<span class="text-[10px] uppercase tracking-wider text-slate-500">Chief Pharmacist</span>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 p-4 text-slate-600 hover:bg-slate-50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-slate-600 hover:bg-slate-50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-medium text-sm">Inventory</span>
+</a>
+<a class="flex items-center gap-4 p-4 bg-teal-50 text-teal-700 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-medium text-sm">Billing</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-slate-600 hover:bg-slate-50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-medium text-sm">Sales Reports</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-slate-600 hover:bg-slate-50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Top AppBar (Mobile/Global) -->
+<header class="fixed top-0 w-full z-40 bg-[#f7f9fb]/60 backdrop-blur-xl md:pl-80 flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="md:hidden text-2xl font-black tracking-tighter text-teal-700 font-headline">CS</span>
+<h1 class="text-xl font-bold font-headline text-on-surface tracking-tight">Terminal 04: Sales</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-teal-50/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-teal-700" data-icon="search">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="Staff" class="w-full h-full object-cover" data-alt="close-up headshot of a friendly female healthcare professional with soft clinical office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvAiBjsoHtUzfsH4WRkxN8jyjRTTx4qCSIWJV9EYx01bnya4sIz3YXenuNf6U54_9dksdjg6gOVwqp3woLtWjxuJ4NjHGjUN5TiNCo0IVt-992Vdey9UmrRipp2mHf-T_Lr6KSdybyVNjVwoMH7e8YRSQEizkyx99jbMn9-YIkgkJwbYyiqoP3afIVroNufaEcmguLQUsPf3tCKWPuMTsiB9dULsLnRrX_1V_Ii_-G1Ph0yK9PAiwJse9YRE4F3T22pIns9cSW_AID"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 pb-40 px-6 md:pl-80 min-h-screen">
+<!-- Header Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<p class="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-2">Prescription Dispatch</p>
+<h2 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight">Active Cart</h2>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-3 rounded-xl bg-surface-container-lowest shadow-[0_4px_12px_rgba(25,28,30,0.04)] text-sm font-semibold flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="barcode_scanner">barcode_scanner</span>
+                    Scan Item
+                </button>
+<button class="px-6 py-3 rounded-xl bg-primary text-on-primary shadow-lg text-sm font-semibold flex items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+                    Manual Add
+                </button>
+</div>
+</div>
+<!-- Sales Grid (Asymmetric Bento) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Items List -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Item 1 -->
+<div class="glass-panel p-6 rounded-lg shadow-[0_16px_48px_rgba(25,28,30,0.06)] group transition-all hover:scale-[1.01]">
+<div class="flex items-center gap-6">
+<div class="w-20 h-20 rounded-2xl bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Medicine" class="w-full h-full object-cover" data-alt="close-up of white prescription pills in a blue medical blister pack on a clean clinical surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgIy_IBnhONikfo1s0mvauYtrNBNNkBOWyIaEJlfIarQvmtH1Lh3gwThjVvAKNF0nRNjfTg97xL5RcR7XNZDn7JHg1wchW_OaLwuHz7vuoJKr8uh-0tOzWD-LzO0FxGi_KLDINBx8bqXogCLxuyxdEj8UgVQf1gzI9wZAOYOxGuQUjXswLupi8gstvhWVMp9VwgwEWzh-bcRNPk69XYHdrrQENBQ77c3MBq8vmmIh_nf7UgVsXzEVNB3QR8rSlud-ew7faLWNH38KH"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold font-headline">Amoxicillin 500mg</h3>
+<span class="text-xs font-medium text-slate-500 uppercase tracking-widest">Category: Antibiotics</span>
+</div>
+<span class="text-lg font-headline font-extrabold text-primary">$24.50</span>
+</div>
+<div class="mt-4 flex items-center justify-between">
+<div class="flex items-center gap-4 bg-surface-container-low px-3 py-1.5 rounded-full">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+</button>
+<span class="w-6 text-center font-headline font-bold">02</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<button class="text-error/60 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="glass-panel p-6 rounded-lg shadow-[0_16px_48px_rgba(25,28,30,0.06)] group transition-all hover:scale-[1.01]">
+<div class="flex items-center gap-6">
+<div class="w-20 h-20 rounded-2xl bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Medicine" class="w-full h-full object-cover" data-alt="modern medical supplement bottle with clean white label and silver cap on a clinical background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOzGtQfHnPWO6mC3ajVJ7urnsRfqaxZP7bidwdXFHA_dr3adHXA6WDjE42jRRqJjmXrfbn81c39T8yvsDNvnPtABLoYyr7XIw-xFrSULcQtoKXJOLfDvyy0KUDpP2tbYfa5RIY6rM553HcCWjj8a3puXc8rdtgOvY_NZh3bgD6kVf3ROw0iA-IwbhQCwkxfQ8I0O_OalU90NI7KX-1r98iWa9nfb_uid6RQo9EwhpGmcmv8HxP9BrbOepMCpv5in9Qnuxema4hELXm"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold font-headline">Lisinopril 10mg</h3>
+<span class="text-xs font-medium text-slate-500 uppercase tracking-widest">Category: Blood Pressure</span>
+</div>
+<span class="text-lg font-headline font-extrabold text-primary">$18.25</span>
+</div>
+<div class="mt-4 flex items-center justify-between">
+<div class="flex items-center gap-4 bg-surface-container-low px-3 py-1.5 rounded-full">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+</button>
+<span class="w-6 text-center font-headline font-bold">01</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<button class="text-error/60 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty Slot / Suggestion -->
+<div class="border-2 border-dashed border-outline-variant/30 rounded-lg p-12 flex flex-col items-center justify-center text-center opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-4xl mb-4 text-slate-400" data-icon="add_circle">add_circle</span>
+<p class="text-sm font-semibold">Drop items here to add to cart</p>
+<p class="text-xs text-slate-500 mt-1">Accepts prescription CSV or barcode inputs</p>
+</div>
+</div>
+<!-- Side Metric / Info Panel -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Customer Card -->
+<div class="bg-primary p-8 rounded-lg text-on-primary shadow-xl relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<span class="text-[10px] uppercase tracking-[0.3em] font-bold opacity-70">Customer Profile</span>
+<h4 class="text-2xl font-headline font-bold mt-2">Jonathan Sterling</h4>
+<div class="mt-6 flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-lg" data-icon="id_card">id_card</span>
+<span class="text-sm font-medium">ID: PH-992-012</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-lg" data-icon="verified">verified</span>
+<span class="text-sm font-medium">Verified Insurance (BlueShield)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Inventory Health -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm">
+<h5 class="text-sm font-bold font-headline mb-4">Stock Availability</h5>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs mb-2">
+<span class="font-medium">Amoxicillin</span>
+<span class="text-primary font-bold">78% Healthy</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="w-[78%] h-full bg-primary"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-2">
+<span class="font-medium">Lisinopril</span>
+<span class="text-error font-bold">12% Critical</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="w-[12%] h-full bg-error"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Summary Panel -->
+<footer class="fixed bottom-0 left-0 md:left-72 right-0 glass-panel shadow-[0_-8px_24px_rgba(0,0,0,0.05)] px-6 py-6 z-50">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex gap-12 w-full md:w-auto">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-1">Subtotal</span>
+<span class="text-2xl font-headline font-extrabold">$67.25</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-1">Insurance Disc.</span>
+<span class="text-2xl font-headline font-extrabold text-tertiary-container">-$12.00</span>
+</div>
+<div class="flex flex-col border-l border-outline-variant/20 pl-8">
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold mb-1">Total Due</span>
+<span class="text-3xl font-headline font-black text-on-surface">$55.25</span>
+</div>
+</div>
+<div class="flex gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-8 py-4 rounded-xl border border-outline-variant text-sm font-bold hover:bg-white transition-colors">
+                    Draft Sale
+                </button>
+<button class="flex-1 md:flex-none px-12 py-4 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary text-sm font-bold shadow-xl shadow-primary/20 active:scale-95 transition-transform flex items-center justify-center gap-3">
+<span class="material-symbols-outlined text-lg" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    Confirm Sale
+                </button>
+</div>
+</div>
+</footer>
+<!-- Mobile Bottom Nav (Suppressed based on context: Internal Tool Terminal) -->
+<!-- Not rendering BottomNavBar here as this is a focused task screen as per "Relevance Check" logic -->
+</body></html>

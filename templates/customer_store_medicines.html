@@ -1,0 +1,84 @@
+{% extends "customer_base.html" %}
+
+{% block title %}Medicines at {{ store.Name }} - Customer Portal{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2><i class="bi bi-shop"></i> Medicines at {{ store.Name }}</h2>
+            <p class="text-muted mb-0">
+                <i class="bi bi-geo-alt"></i> {{ store.Address }} | 
+                <i class="bi bi-telephone"></i> {{ store.Contact }}
+            </p>
+        </div>
+        <a href="{{ url_for('customer_stores') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Stores
+        </a>
+    </div>
+
+    {% if medicines %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Found <strong>{{ medicines|length }}</strong> medicine(s) available at this store
+        </div>
+
+        <div class="row">
+            {% for medicine in medicines %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 medicine-card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">
+                            <i class="bi bi-capsule"></i> {{ medicine.Name }}
+                        </h5>
+                        <p class="text-muted mb-2">
+                            <i class="bi bi-tag"></i> {{ medicine.Category }}
+                        </p>
+                        
+                        <div class="mb-3">
+                            <span class="badge bg-success fs-6">
+                                <i class="bi bi-currency-rupee"></i> ₹{{ "%.2f"|format(medicine.Price) }}
+                            </span>
+                            <span class="badge bg-info fs-6 ms-2">
+                                <i class="bi bi-box"></i> {{ medicine.Stock }} units
+                            </span>
+                        </div>
+
+                        <!-- Expiry Information -->
+                        {% if medicine.Days_Until_Expiry <= 30 %}
+                            <div class="alert alert-warning py-2 mb-3">
+                                <i class="bi bi-exclamation-triangle"></i> 
+                                <strong>Expiring Soon!</strong><br>
+                                <small>Expires in {{ medicine.Days_Until_Expiry }} days ({{ medicine.Expiry_Date }})</small>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-success py-2 mb-3">
+                                <i class="bi bi-check-circle"></i> 
+                                <strong>Valid</strong><br>
+                                <small>Expires: {{ medicine.Expiry_Date }} ({{ medicine.Days_Until_Expiry }} days remaining)</small>
+                            </div>
+                        {% endif %}
+
+                        <a href="{{ url_for('customer_medicine_detail', med_id=medicine.Med_ID) }}" 
+                           class="btn btn-primary w-100">
+                            <i class="bi bi-info-circle"></i> View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-inbox" style="font-size: 4rem; color: #667eea;"></i>
+                <h4 class="mt-3">No Medicines Available</h4>
+                <p class="text-muted">This store currently has no available medicines.</p>
+                <a href="{{ url_for('customer_stores') }}" class="btn btn-primary">
+                    <i class="bi bi-arrow-left"></i> Back to Stores
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+

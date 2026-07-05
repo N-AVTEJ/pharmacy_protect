@@ -1,0 +1,141 @@
+{% extends "customer_base.html" %}
+
+{% block title %}Customer Dashboard - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<style>
+    .customer-hero {
+        background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 24px rgba(76, 175, 80, 0.3);
+    }
+    .customer-hero h2 {
+        color: white;
+        margin: 0;
+    }
+    .feature-card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        height: 100%;
+    }
+    .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .feature-card .card-body {
+        padding: 30px;
+    }
+    .feature-card h5 {
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+    .feature-card .btn {
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-weight: 600;
+        margin-top: 12px;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="customer-hero">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2><i class="bi bi-speedometer2"></i> Welcome, {{ session.customer_name }}!</h2>
+                <p class="mb-0" style="opacity: 0.9;">Your pharmacy portal for medicine search and store locations</p>
+            </div>
+            <div>
+                <a href="{{ url_for('customer_search') }}" class="btn btn-light me-2" style="border-radius: 10px;">
+                    <i class="bi bi-search"></i> Search Medicines
+                </a>
+                <a href="{{ url_for('customer_logout') }}" class="btn btn-outline-light" style="border-radius: 10px;">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card feature-card text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-search"></i> Search Medicines</h5>
+                    <p class="card-text">Search for specific medicines by name, category, or description</p>
+                    <a href="{{ url_for('customer_search') }}" class="btn btn-light">
+                        <i class="bi bi-search"></i> Search Now
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card text-white" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-list-ul"></i> Browse All</h5>
+                    <p class="card-text">Browse all available medicines organized by category</p>
+                    <a href="{{ url_for('customer_browse') }}" class="btn btn-light">
+                        <i class="bi bi-list-ul"></i> Browse Now
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card text-white" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-shop"></i> Pharmacy Stores</h5>
+                    <p class="card-text">Find nearest pharmacy stores and healthcare centers</p>
+                    <a href="{{ url_for('customer_stores') }}" class="btn btn-light">
+                        <i class="bi bi-shop"></i> View Stores
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card" style="border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.1);">
+                <div class="card-header" style="background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%); color: white; border-radius: 16px 16px 0 0;">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Features Available</h5>
+                </div>
+                <div class="card-body" style="padding: 30px;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 style="color: #4caf50; font-weight: 600; margin-bottom: 16px;">
+                                <i class="bi bi-check-circle"></i> What You Can Do:
+                            </h6>
+                            <ul style="line-height: 2;">
+                                <li><strong>Search Medicines:</strong> Find specific medicines by name</li>
+                                <li><strong>Browse All:</strong> View all available medicines by category</li>
+                                <li><strong>View Details:</strong> See complete medicine information</li>
+                                <li><strong>Check Expiry:</strong> See when medicines expire</li>
+                                <li><strong>Find Stores:</strong> Locate nearest pharmacy centers</li>
+                                <li><strong>Contact Info:</strong> Get store addresses and phone numbers</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 style="color: #667eea; font-weight: 600; margin-bottom: 16px;">
+                                <i class="bi bi-shield-check"></i> Information Shown:
+                            </h6>
+                            <ul style="line-height: 2;">
+                                <li>Medicine name, category, and price</li>
+                                <li>Available stock quantity</li>
+                                <li>Expiry date and days until expiry</li>
+                                <li>Pharmacy store name and location</li>
+                                <li>Store contact information</li>
+                                <li>Expiry warnings for medicines expiring soon</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

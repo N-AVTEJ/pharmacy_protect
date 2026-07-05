@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Billing - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-receipt"></i> Billing</h2>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="customer_id" class="form-label">Customer</label>
+                    <select class="form-select" id="customer_id" name="customer_id" required>
+                        <option value="">Select Customer</option>
+                        {% for customer in customers %}
+                        <option value="{{ customer.Customer_ID }}">{{ customer.Name }} ({{ customer.Phone }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="med_id" class="form-label">Medicine</label>
+                    <select class="form-select" id="med_id" name="med_id" required>
+                        <option value="">Select Medicine</option>
+                        {% for medicine in medicines %}
+                        <option value="{{ medicine.Med_ID }}" data-price="{{ medicine.Price }}" data-stock="{{ medicine.Stock }}">
+                            {{ medicine.Name }} - Stock: {{ medicine.Stock }} - ₹{{ "%.2f"|format(medicine.Price) }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="qty" class="form-label">Quantity</label>
+                    <input type="number" class="form-control" id="qty" name="qty" min="1" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="pres_id" class="form-label">Prescription (Optional)</label>
+                    <select class="form-select" id="pres_id" name="pres_id">
+                        <option value="">None</option>
+                        {% for prescription in prescriptions %}
+                        <option value="{{ prescription.Pres_ID }}">
+                            Dr. {{ prescription.Doctor_Name }} - {{ prescription.Date }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="alert alert-info">
+                <strong>Total Amount: ₹<span id="total_amount">0.00</span></strong>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Process Billing
+                </button>
+                <a href="{{ url_for('sales') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('med_id').addEventListener('change', function() {
+    const selectedOption = this.options[this.selectedIndex];
+    const price = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+    const stock = parseInt(selectedOption.getAttribute('data-stock')) || 0;
+    const qtyInput = document.getElementById('qty');
+    qtyInput.max = stock;
+    calculateTotal();
+});
+
+document.getElementById('qty').addEventListener('input', calculateTotal);
+
+function calculateTotal() {
+    const medSelect = document.getElementById('med_id');
+    const qty = parseInt(document.getElementById('qty').value) || 0;
+    const selectedOption = medSelect.options[medSelect.selectedIndex];
+    const price = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+    const total = price * qty;
+    document.getElementById('total_amount').textContent = total.toFixed(2);
+}
+</script>
+{% endblock %}
+

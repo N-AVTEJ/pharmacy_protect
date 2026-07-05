@@ -1,0 +1,108 @@
+{% extends "customer_base.html" %}
+
+{% block title %}{{ medicine.Name }} - Medicine Details{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="text-primary mb-4">
+                        <i class="bi bi-capsule"></i> {{ medicine.Name }}
+                    </h2>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p><strong><i class="bi bi-tag"></i> Category:</strong> {{ medicine.Category }}</p>
+                            <p><strong><i class="bi bi-currency-rupee"></i> Price:</strong> 
+                                <span class="badge bg-success fs-6">₹{{ "%.2f"|format(medicine.Price) }}</span>
+                            </p>
+                            <p><strong><i class="bi bi-box"></i> Available Stock:</strong> 
+                                <span class="badge bg-info fs-6">{{ medicine.Stock }} units</span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong><i class="bi bi-calendar"></i> Expiry Date:</strong> {{ medicine.Expiry_Date }}</p>
+                            <p><strong><i class="bi bi-clock"></i> Days Until Expiry:</strong> 
+                                {% if medicine.Days_Until_Expiry <= 30 %}
+                                    <span class="badge bg-danger">{{ medicine.Days_Until_Expiry }} days (Expiring Soon!)</span>
+                                {% else %}
+                                    <span class="badge bg-success">{{ medicine.Days_Until_Expiry }} days</span>
+                                {% endif %}
+                            </p>
+                            <p><strong><i class="bi bi-info-circle"></i> Status:</strong> 
+                                {% if medicine.Expiry_Status == 'Expired' %}
+                                    <span class="badge bg-danger">Expired</span>
+                                {% elif medicine.Expiry_Status == 'Expiring Soon' %}
+                                    <span class="badge bg-warning">Expiring Soon</span>
+                                {% else %}
+                                    <span class="badge bg-success">Valid</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+
+                    {% if medicine.Days_Until_Expiry <= 30 %}
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> 
+                        <strong>Warning:</strong> This medicine is expiring soon! 
+                        Please check the expiry date before purchasing.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-success">
+                        <i class="bi bi-shop"></i> Available at Pharmacy Store
+                    </h5>
+                    
+                    <hr>
+                    
+                    <h6><strong><i class="bi bi-building"></i> {{ medicine.Supplier_Name }}</strong></h6>
+                    
+                    <p class="mb-2">
+                        <i class="bi bi-geo-alt-fill"></i> <strong>Address:</strong><br>
+                        <span class="text-muted">{{ medicine.Supplier_Address }}</span>
+                    </p>
+                    
+                    <p class="mb-3">
+                        <i class="bi bi-telephone-fill"></i> <strong>Contact:</strong><br>
+                        <a href="tel:{{ medicine.Supplier_Contact }}" class="text-decoration-none">
+                            {{ medicine.Supplier_Contact }}
+                        </a>
+                    </p>
+
+                    <div class="d-grid gap-2">
+                        <a href="tel:{{ medicine.Supplier_Contact }}" class="btn btn-success">
+                            <i class="bi bi-telephone"></i> Call Store
+                        </a>
+                        <a href="{{ url_for('customer_stores') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-shop"></i> View All Stores
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-body">
+                    <h6>Quick Actions</h6>
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('customer_browse') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to Browse
+                        </a>
+                        <a href="{{ url_for('customer_search') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-search"></i> Search More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

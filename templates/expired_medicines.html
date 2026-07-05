@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Expired Medicines - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<style>
+    .page-hero {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 24px rgba(250, 112, 154, 0.3);
+    }
+    .page-hero h2 {
+        color: white;
+        margin: 0;
+    }
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6c757d;
+    }
+    .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 16px;
+        color: #28a745;
+        opacity: 0.7;
+    }
+</style>
+
+<div class="page-hero">
+    <h2><i class="bi bi-exclamation-triangle"></i> Expired Medicines</h2>
+    <p class="mb-0" style="opacity: 0.9;">Medicines that have passed their expiry date and need to be removed from inventory</p>
+</div>
+
+<div class="card" style="border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.1);">
+    <div class="card-body" style="padding: 24px;">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+                    <tr>
+                        <th><strong>Medicine ID</strong></th>
+                        <th><strong>Name</strong></th>
+                        <th><strong>Category</strong></th>
+                        <th><strong>Stock</strong></th>
+                        <th><strong>Expiry Date</strong></th>
+                        <th><strong>Days Expired</strong></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if expired %}
+                        {% for med in expired %}
+                        <tr class="table-danger">
+                            <td>{{ med.Med_ID }}</td>
+                            <td><strong>{{ med.Name }}</strong></td>
+                            <td><span class="badge bg-secondary">{{ med.Category }}</span></td>
+                            <td>{{ med.Stock }} units</td>
+                            <td>{{ med.Expiry_Date }}</td>
+                            <td><span class="badge bg-danger">{{ med.Days_Expired }} days</span></td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6">
+                                <div class="empty-state">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    <h4>Great! No expired medicines found.</h4>
+                                    <p>All medicines in your inventory are within their expiry dates.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<a href="{{ url_for('reports') }}" class="btn btn-secondary mt-3" style="border-radius: 10px; padding: 12px 24px;">
+    <i class="bi bi-arrow-left"></i> Back to Reports
+</a>
+{% endblock %}
+

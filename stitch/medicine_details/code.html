@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClinicalSanctuary - Medicine Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#6ffbbe",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary-fixed": "#d8e3fb",
+                    "on-secondary-fixed": "#111c2d",
+                    "on-primary-container": "#f4fffc",
+                    "surface-variant": "#e0e3e5",
+                    "background": "#f7f9fb",
+                    "inverse-primary": "#6bd8cb",
+                    "outline": "#6d7a77",
+                    "surface-container": "#eceef0",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#89f5e7",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-tertiary-fixed": "#002113",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "tertiary-container": "#00855b",
+                    "surface-dim": "#d8dadc",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "outline-variant": "#bcc9c6",
+                    "surface-tint": "#006a61",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "on-surface": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#3d4947",
+                    "surface-container-high": "#e6e8ea",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary-container": "#586377",
+                    "primary": "#00685f",
+                    "primary-container": "#008378",
+                    "surface": "#f7f9fb",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-container": "#f5fff6",
+                    "on-background": "#191c1e",
+                    "tertiary": "#006947",
+                    "on-primary-fixed-variant": "#005049",
+                    "secondary": "#545f73",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#00201d",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-container": "#d5e0f8",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#4edea3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+        .glass-effect {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f7f9fb]/60 backdrop-blur-xl shadow-[0_4px_12px_rgba(25,28,30,0.04)]">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-teal-50/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<span class="text-2xl font-black tracking-tighter text-teal-700">ClinicalSanctuary</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of a male healthcare pharmacist with a clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC66JklSpW-Q5XXUCMGC0t_XcG4ZkqRYRxLTHZGIwehgoFIT3e0E1O8oyLjqK4Rxcouxm8th8vsxbgk0H8JUvGKpdvHgHwoIibdSzt14z03eJfRgJwJGSEgXqIyMvRU7AMgf8T8JlQgKSShFi9XkxcfcpyaNRARyqs8oJBsLBhdV9vpcY2im-FebBoqSqWfUQrevqo14iEHUZimZICwx70suNjR7pMEmtL-_8ivNukxkCxHeUoCRhgLX9JrQYsRks-Xs_8p9u1ht5EE"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-teal-50/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface">search</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-7xl mx-auto">
+<!-- Hero Section: Product Image & Identity -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Asymmetric Product Visual -->
+<div class="lg:col-span-7 relative">
+<div class="bg-surface-container-low rounded-xl overflow-hidden aspect-[4/3] flex items-center justify-center">
+<img class="w-full h-full object-cover mix-blend-multiply" data-alt="Close-up photograph of a premium medicine glass bottle and clinical white packaging with minimalist teal design elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhMHefwBGmLThC_6Zpu7fQ2k6CKVROBBrv81vxFMJvbpZGy76QWuuqjRuk1v2q13LRjZiXBDygOR2w38sDCkDaLJH6GYMIduG0ID1Zy2fDqnRj80GJZsbULgtFzsODDgr1732Q80JQSvxV7GM72gdJXea5H2VHjIDq_bo-a3JRiWxYST1HBgMI-chBT8twXTmlwRKfZShPJ9NX1SGeFFeFaPqSSAyy3HpXzbeE88D0hvkycHfeVtPVI20V9_yg6dc5HRzj2b3t0Q6N"/>
+</div>
+<!-- Floating Detail Chips -->
+<div class="absolute top-6 right-6 flex flex-col gap-3">
+<div class="bg-surface-container-lowest/80 glass-effect px-4 py-2 rounded-full shadow-sm flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed shadow-[0_0_8px_#6ffbbe]"></span>
+<span class="text-[10px] font-bold uppercase tracking-tighter text-teal-800">In Stock</span>
+</div>
+</div>
+</div>
+<!-- Identity & Essential Info -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<div class="space-y-2">
+<nav class="flex items-center gap-2 text-label-sm text-outline mb-4">
+<span>Shop</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Cardiovascular</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-medium">Amlodipine</span>
+</nav>
+<h1 class="text-5xl lg:text-6xl font-extrabold tracking-tight text-on-surface leading-[1.1]">
+                        CardioClear <br/><span class="text-primary">Plus 10mg</span>
+</h1>
+<p class="text-lg text-on-surface-variant font-light max-w-md">
+                        High-precision calcium channel blocker for superior blood pressure management and cardiovascular health maintenance.
+                    </p>
+</div>
+<div class="flex items-baseline gap-4">
+<span class="text-4xl font-headline font-bold text-teal-900">$84.50</span>
+<span class="text-outline line-through font-medium text-lg">$110.00</span>
+<span class="bg-tertiary-container/10 text-tertiary px-3 py-1 rounded-lg text-sm font-bold">-25%</span>
+</div>
+<!-- Expiry & Batch Info (Metric Prism) -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_4px_12px_rgba(25,28,30,0.04)] relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="flex justify-between items-center">
+<div class="space-y-1">
+<span class="text-[10px] font-bold uppercase tracking-widest text-outline">Expiry Information</span>
+<div class="text-2xl font-bold text-on-surface">Oct 2026</div>
+</div>
+<div class="bg-teal-50 text-teal-700 px-4 py-2 rounded-xl border border-teal-100/50 font-bold text-sm">
+                            Fresh Batch #A92
+                        </div>
+</div>
+</div>
+<!-- Primary Actions -->
+<div class="flex flex-col gap-4 pt-4">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-5 rounded-lg text-lg font-bold flex items-center justify-center gap-3 shadow-xl hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+                        Add to Cart
+                    </button>
+<button class="w-full bg-surface-container-high/40 hover:bg-surface-container-high transition-colors py-5 rounded-lg text-lg font-semibold text-on-surface-variant border border-outline-variant/15 flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">call</span>
+                        Call Store
+                    </button>
+</div>
+</div>
+</div>
+<!-- Details Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20">
+<!-- Overview -->
+<div class="md:col-span-2 bg-surface-container-low p-10 rounded-lg flex flex-col gap-6">
+<h2 class="text-2xl font-bold text-on-surface">Clinical Overview</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<div class="space-y-2">
+<h4 class="text-sm font-bold text-primary uppercase tracking-wider">Usage</h4>
+<p class="text-on-surface-variant leading-relaxed">Administered once daily. Primarily used to treat high blood pressure and chest pain (angina). It works by relaxing blood vessels.</p>
+</div>
+<div class="space-y-2">
+<h4 class="text-sm font-bold text-primary uppercase tracking-wider">Side Effects</h4>
+<p class="text-on-surface-variant leading-relaxed">May cause mild swelling, dizziness, or fatigue. Consult your physician if symptoms persist or worsen.</p>
+</div>
+<div class="space-y-2">
+<h4 class="text-sm font-bold text-primary uppercase tracking-wider">Ingredients</h4>
+<p class="text-on-surface-variant leading-relaxed">Amlodipine Besylate, Microcrystalline Cellulose, Calcium Phosphate Dibasic Anhydrous.</p>
+</div>
+<div class="space-y-2">
+<h4 class="text-sm font-bold text-primary uppercase tracking-wider">Storage</h4>
+<p class="text-on-surface-variant leading-relaxed">Store at room temperature between 15°C and 30°C. Protect from light and moisture.</p>
+</div>
+</div>
+</div>
+<!-- Store Details (Glassmorphic) -->
+<div class="bg-surface-container-lowest p-8 rounded-lg shadow-[0_16px_48px_rgba(25,28,30,0.06)] flex flex-col justify-between border border-outline-variant/10">
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-teal-50 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">local_pharmacy</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">Central Pharmacy</h3>
+<p class="text-xs text-outline font-medium uppercase">Primary Provider</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline text-lg">location_on</span>
+<p class="text-sm text-on-surface-variant">42 Medical Park Drive, <br/>Suite 200, Sanctuary Plaza</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline text-lg">schedule</span>
+<p class="text-sm text-on-surface-variant">Mon - Fri: 08:00 - 20:00<br/>Sat - Sun: 09:00 - 15:00</p>
+</div>
+</div>
+</div>
+<div class="mt-8">
+<div class="h-32 w-full rounded-lg bg-surface-container overflow-hidden grayscale">
+<img class="w-full h-full object-cover opacity-50" data-alt="Minimalist grayscale map of a medical district with clean vector lines" data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnFEvleeMc2nZcuo5YGJEGTKyKaVgufcMJgJWazl69B0JzdLJQ_OCV1sgxzJic78qau-n32nvT6hxiGvXGGb6qDodx70Xq5ehM5vBbr3rvxiTr3WJNj_LkBvlkT1QUHhnqpvurLWT4XxkO-DHl56BDq6u-SQLM3qXz7xMj16-P1sxs5X9zq3rQLF5yn5bFN2kuxag3IsV6wlJMpkhrnfQvMOFZsErVrI2FKhzGkaUMiG690PrekY4wwS6AMb5WYFB5Eq3mj68uGIr9"/>
+</div>
+<button class="w-full mt-4 text-primary text-sm font-bold uppercase tracking-widest hover:underline text-center">Get Directions</button>
+</div>
+</div>
+</div>
+<!-- Related Products Section -->
+<div class="mt-24 space-y-10">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-bold">Recommended Alternatives</h2>
+<p class="text-outline">Products based on your health profile</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-1 group">
+                    View All <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<!-- Alternative Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container-low rounded-lg p-6 mb-4 overflow-hidden relative">
+<img class="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform" data-alt="Minimalist pharmaceutical box with clean teal and white typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATxE1ZYFu9Vx0TzcSPLhAzwALAyPDdui6NAXsY5S898UL5o-yznFIor7MrQqCWPhjIDWeYizc1-71oFHnlcFb-g0zSidl9zHj3KIbsOt1lfRtO29E1nPBG34GTNaM1M14yb51whu3WNf4yvwkfjGYBHppV4FgCXPtla_DXidJo35yFmlww63zOYi-Z-LtMelkVlN3VnBZlix0hSLZEAZWLx7QoEX8dTqJ4zzU0lX21k31u_PjZ50yKlBJ2f0URmZ_LECAJVp5l5cjJ"/>
+</div>
+<h4 class="font-bold text-on-surface truncate">VascoPress 5mg</h4>
+<p class="text-sm text-outline">$42.00</p>
+</div>
+<!-- Alternative Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container-low rounded-lg p-6 mb-4 overflow-hidden relative">
+<img class="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform" data-alt="White plastic medicine container with modern green professional label" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYG3Peb3_dthzGhMv2ACjCqjHVp7X2zlAEYGzjwIkZZkoK9Oyye4wixX7gOA_D9heryNoRXBvEoOFJLaijhRTTQf2Bxz5n0v4M-WYnjDkOpmSu2QLDKlrsoKOdcDDRSG1snenNZc1KQVANbT9fReF8lGuOkJNMilycE4ByZ5FWV6oJMq01n_Wh9BMx-b2oRNeafUCJYwwvMQ0y81qU3oXtPK8JGyQ1-XXppELkyEzKE_gyl4n0wWw-n6kDoLs-NYXLb2mMnRxUc24m"/>
+</div>
+<h4 class="font-bold text-on-surface truncate">HyperTenil XR</h4>
+<p class="text-sm text-outline">$56.00</p>
+</div>
+<!-- Alternative Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container-low rounded-lg p-6 mb-4 overflow-hidden relative">
+<img class="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform" data-alt="Assorted professional medical supplement tablets on a clean neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzVbqzKgDi3ugKA5RX2kOLrC6gU-v_4M6M5uaBv3YJVhh_qSnc51QIYzdrxilQF36ZSyuGKpMqw5FYthT9tp0IL0tV8KZoAlphNF4N4McXGJXptJq8BI5JePQ4LbaFlziXqYMQgfqnJmD33T8YFIbknBqi_CRQ1alCbni7nG6uQA57fGwQSGty-nwn766AIM8J0fweTengjavBBjT-xJ___BmiB41HwAFUQLSu_CTk-lMXx8ljbhycR24Mw4cFLnqqQfU0UmWvVnTV"/>
+</div>
+<h4 class="font-bold text-on-surface truncate">Lisinopril Pro</h4>
+<p class="text-sm text-outline">$29.90</p>
+</div>
+<!-- Alternative Card 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container-low rounded-lg p-6 mb-4 overflow-hidden relative">
+<img class="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform" data-alt="Close-up of clinical packaging with high-end aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClgOT-WeOdeaKD1I52eWnFKXYKs3O2ZN7Mx6dkPiTHPZwdyrLtyI2mZK0FPpaaNkoz1LxwoMrJoU-YSWnMqnEpoMqQa5CnY8-BTcgw6tAq7nIzQ0mztMze7zBojePEyP1MNZ_X3lmP0DxrV_-OQcScXAJZXq5_Lz4XL1d2C-SrSSc3AQ58oOL2bIz9dCaJebaPzcM8W2WOzBFeZhbAbzjScWasTG9rxw25ihoHyQ2iOSghcoUjtGCjZzsiqI4N-2hVK3v9lhhrddSL"/>
+</div>
+<h4 class="font-bold text-on-surface truncate">AtorvaPure</h4>
+<p class="text-sm text-outline">$68.00</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-white/70 backdrop-blur-lg rounded-t-[32px] shadow-[0_-8px_24px_rgba(0,0,0,0.05)] px-4 py-3 pb-safe flex justify-around items-center">
+<div class="flex flex-col items-center text-slate-400 hover:text-teal-500 transition-transform active:scale-90 duration-150">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest">Shop</span>
+</div>
+<div class="flex flex-col items-center text-slate-400 hover:text-teal-500 transition-transform active:scale-90 duration-150">
+<span class="material-symbols-outlined">search</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest">Search</span>
+</div>
+<div class="flex flex-col items-center text-teal-600 relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-teal-500 after:rounded-full transition-transform active:scale-90 duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pill</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest">Orders</span>
+</div>
+<div class="flex flex-col items-center text-slate-400 hover:text-teal-500 transition-transform active:scale-90 duration-150">
+<span class="material-symbols-outlined">distance</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest">Locator</span>
+</div>
+<div class="flex flex-col items-center text-slate-400 hover:text-teal-500 transition-transform active:scale-90 duration-150">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest">Profile</span>
+</div>
+</nav>
+<!-- Footer for Web -->
+<footer class="hidden md:block py-12 bg-surface-container-low mt-24">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-4 gap-12">
+<div class="space-y-4">
+<span class="text-xl font-black tracking-tighter text-teal-700">ClinicalSanctuary</span>
+<p class="text-sm text-outline">Modern healthcare platform dedicated to precision and calm. Certified pharmaceutical distribution since 2018.</p>
+</div>
+<div class="space-y-4">
+<h5 class="font-bold text-on-surface">Pharmacy</h5>
+<ul class="text-sm text-outline space-y-2">
+<li><a class="hover:text-primary transition-colors" href="#">Prescriptions</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Over-the-Counter</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Health Screening</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-bold text-on-surface">Support</h5>
+<ul class="text-sm text-outline space-y-2">
+<li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Returns Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Safety Data</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-bold text-on-surface">Legal</h5>
+<ul class="text-sm text-outline space-y-2">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">FDA Compliance</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-outline-variant/10 flex justify-between items-center text-xs text-outline">
+<span>© 2024 ClinicalSanctuary SaaS. All rights reserved.</span>
+<div class="flex gap-4">
+<span>Accessibility</span>
+<span>Security</span>
+</div>
+</div>
+</footer>
+</body></html>

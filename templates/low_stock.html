@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Low Stock - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<style>
+    .page-hero {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 24px rgba(240, 147, 251, 0.3);
+    }
+    .page-hero h2 {
+        color: white;
+        margin: 0;
+    }
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6c757d;
+    }
+    .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 16px;
+        color: #28a745;
+        opacity: 0.7;
+    }
+</style>
+
+<div class="page-hero">
+    <h2><i class="bi bi-exclamation-circle"></i> Low Stock Medicines</h2>
+    <p class="mb-0" style="opacity: 0.9;">Medicines with stock less than 10 units that need immediate restocking</p>
+</div>
+
+<div class="card" style="border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.1);">
+    <div class="card-body" style="padding: 24px;">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+                    <tr>
+                        <th><strong>Medicine ID</strong></th>
+                        <th><strong>Name</strong></th>
+                        <th><strong>Category</strong></th>
+                        <th><strong>Stock</strong></th>
+                        <th><strong>Price</strong></th>
+                        <th><strong>Expiry Date</strong></th>
+                        <th><strong>Days Until Expiry</strong></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if medicines %}
+                        {% for med in medicines %}
+                        <tr class="table-warning">
+                            <td>{{ med.Med_ID }}</td>
+                            <td><strong>{{ med.Name }}</strong></td>
+                            <td><span class="badge bg-secondary">{{ med.Category }}</span></td>
+                            <td>
+                                {% if med.Stock <= 3 %}
+                                    <span class="badge bg-danger">{{ med.Stock }} units</span>
+                                {% elif med.Stock <= 5 %}
+                                    <span class="badge bg-warning">{{ med.Stock }} units</span>
+                                {% else %}
+                                    <span class="badge bg-info">{{ med.Stock }} units</span>
+                                {% endif %}
+                            </td>
+                            <td>₹{{ "%.2f"|format(med.Price) }}</td>
+                            <td>{{ med.Expiry_Date }}</td>
+                            <td>
+                                {% if med.Days_Until_Expiry %}
+                                    {% if med.Days_Until_Expiry <= 30 %}
+                                        <span class="badge bg-warning">{{ med.Days_Until_Expiry }} days</span>
+                                    {% else %}
+                                        <span class="badge bg-success">{{ med.Days_Until_Expiry }} days</span>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="badge bg-secondary">N/A</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    <h4>Great! No low stock medicines found.</h4>
+                                    <p>All medicines in your inventory have sufficient stock (≥ 10 units).</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<a href="{{ url_for('reports') }}" class="btn btn-secondary mt-3" style="border-radius: 10px; padding: 12px 24px;">
+    <i class="bi bi-arrow-left"></i> Back to Reports
+</a>
+{% endblock %}
+

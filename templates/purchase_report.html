@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Purchase Report - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-bag-plus"></i> Purchase Report</h2>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5>Summary</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4">
+                <strong>Total Purchases:</strong> ₹{{ "%.2f"|format(summary.Total_Purchases or 0) }}
+            </div>
+            <div class="col-md-4">
+                <strong>Total Quantity:</strong> {{ summary.Total_Quantity or 0 }}
+            </div>
+            <div class="col-md-4">
+                <strong>Total Transactions:</strong> {{ summary.Total_Transactions or 0 }}
+            </div>
+        </div>
+        <div class="mt-2">
+            <strong>Period:</strong> {{ start_date }} to {{ end_date }}
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Purchase ID</th>
+                        <th>Date</th>
+                        <th>Medicine</th>
+                        <th>Supplier</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if purchase_data %}
+                        {% for purchase in purchase_data %}
+                        <tr>
+                            <td>{{ purchase.Purchase_ID }}</td>
+                            <td>{{ purchase.Date }}</td>
+                            <td>{{ purchase.Medicine_Name }}</td>
+                            <td>{{ purchase.Supplier_Name }}</td>
+                            <td>{{ purchase.Qty }}</td>
+                            <td>₹{{ "%.2f"|format(purchase.Unit_Price) }}</td>
+                            <td>₹{{ "%.2f"|format(purchase.Total_Price) }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">
+                                <i class="bi bi-info-circle"></i> No purchase data found for the selected date range ({{ start_date }} to {{ end_date }})
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<a href="{{ url_for('reports') }}" class="btn btn-secondary mt-3">Back to Reports</a>
+{% endblock %}
+

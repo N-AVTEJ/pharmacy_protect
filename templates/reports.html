@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Smart AI-Powered Pharmacy Management{% endblock %}
+
+{% block content %}
+<style>
+    .guide-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+    }
+    .guide-card h4 {
+        color: white;
+        margin-bottom: 16px;
+    }
+    .guide-step {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 12px;
+        backdrop-filter: blur(10px);
+    }
+    .guide-step strong {
+        color: #fff;
+        display: block;
+        margin-bottom: 8px;
+    }
+    .report-card {
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+    .report-card:hover {
+        transform: translateY(-4px);
+    }
+    .report-card .card-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+    }
+    .form-control {
+        border-radius: 10px;
+        border: 1.5px solid #e0e0e0;
+        padding: 12px;
+    }
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 12px 24px;
+        font-weight: 600;
+        transition: transform 0.2s ease;
+    }
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+</style>
+
+<h2 class="mb-4"><i class="bi bi-graph-up"></i> Reports</h2>
+
+<!-- How to Use Guide -->
+<div class="guide-card">
+    <h4><i class="bi bi-question-circle"></i> How to Use Reports Page</h4>
+    
+    <div class="guide-step">
+        <strong><i class="bi bi-1-circle"></i> Sales Report:</strong>
+        <ul style="margin: 8px 0 0 20px; color: rgba(255,255,255,0.9);">
+            <li>Select a <strong>Start Date</strong> and <strong>End Date</strong> to view sales within that period</li>
+            <li>Click <strong>"Generate Report"</strong> to see detailed sales information</li>
+            <li>The report shows all sales transactions, medicines sold, quantities, and total revenue</li>
+            <li>Useful for: Monthly reviews, tax calculations, performance analysis</li>
+        </ul>
+    </div>
+    
+    <div class="guide-step">
+        <strong><i class="bi bi-2-circle"></i> Purchase Report:</strong>
+        <ul style="margin: 8px 0 0 20px; color: rgba(255,255,255,0.9);">
+            <li>Select a <strong>Start Date</strong> and <strong>End Date</strong> to view purchases</li>
+            <li>Click <strong>"Generate Report"</strong> to see all purchase transactions</li>
+            <li>The report shows medicines purchased, suppliers, quantities, and costs</li>
+            <li>Useful for: Inventory tracking, supplier analysis, cost management</li>
+        </ul>
+    </div>
+    
+    <div class="guide-step">
+        <strong><i class="bi bi-3-circle"></i> Quick Reports:</strong>
+        <ul style="margin: 8px 0 0 20px; color: rgba(255,255,255,0.9);">
+            <li><strong>Expired Medicines:</strong> View all medicines that have passed their expiry date</li>
+            <li><strong>Low Stock Alert:</strong> See medicines with stock less than 10 units (needs restocking)</li>
+            <li>These reports help you manage inventory and prevent losses</li>
+        </ul>
+    </div>
+    
+    <div class="guide-step" style="background: rgba(255, 193, 7, 0.2); border-left: 4px solid #ffc107;">
+        <strong><i class="bi bi-info-circle"></i> Important Note:</strong>
+        <p style="margin: 8px 0 0 0; color: rgba(255,255,255,0.95);">
+            Sample data is from <strong>January 2024</strong>. For Sales and Purchase reports, 
+            use dates between <strong>2024-01-01</strong> and <strong>2024-01-31</strong> to see sample data.
+        </p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card report-card">
+            <div class="card-header">
+                <h5><i class="bi bi-cart-check"></i> Sales Report</h5>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                <form method="POST" action="{{ url_for('sales_report') }}">
+                    <div class="mb-3">
+                        <label for="start_date" class="form-label"><strong>Start Date</strong></label>
+                        <input type="date" class="form-control" id="start_date" name="start_date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="end_date" class="form-label"><strong>End Date</strong></label>
+                        <input type="date" class="form-control" id="end_date" name="end_date" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-file-earmark-text"></i> Generate Sales Report
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card report-card">
+            <div class="card-header">
+                <h5><i class="bi bi-bag-plus"></i> Purchase Report</h5>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                <form method="POST" action="{{ url_for('purchase_report') }}">
+                    <div class="mb-3">
+                        <label for="start_date_purchase" class="form-label"><strong>Start Date</strong></label>
+                        <input type="date" class="form-control" id="start_date_purchase" name="start_date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="end_date_purchase" class="form-label"><strong>End Date</strong></label>
+                        <input type="date" class="form-control" id="end_date_purchase" name="end_date" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-file-earmark-text"></i> Generate Purchase Report
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card report-card">
+            <div class="card-header" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                <h5><i class="bi bi-exclamation-triangle"></i> Expired Medicines</h5>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                <p class="mb-3">View all expired medicines in the inventory that need to be removed or disposed of.</p>
+                <a href="{{ url_for('expired_medicines') }}" class="btn btn-danger w-100">
+                    <i class="bi bi-eye"></i> View Expired Medicines
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card report-card">
+            <div class="card-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <h5><i class="bi bi-exclamation-circle"></i> Low Stock Alert</h5>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                <p class="mb-3">View medicines with low stock (less than 10 units) that need immediate restocking.</p>
+                <a href="{{ url_for('low_stock') }}" class="btn btn-warning w-100">
+                    <i class="bi bi-eye"></i> View Low Stock
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

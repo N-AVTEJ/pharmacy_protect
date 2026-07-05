@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClinicalSanctuary | Admin Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#6ffbbe",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary-fixed": "#d8e3fb",
+                    "on-secondary-fixed": "#111c2d",
+                    "on-primary-container": "#f4fffc",
+                    "surface-variant": "#e0e3e5",
+                    "background": "#f7f9fb",
+                    "inverse-primary": "#6bd8cb",
+                    "outline": "#6d7a77",
+                    "surface-container": "#eceef0",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#89f5e7",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-tertiary-fixed": "#002113",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "tertiary-container": "#00855b",
+                    "surface-dim": "#d8dadc",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "outline-variant": "#bcc9c6",
+                    "surface-tint": "#006a61",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "on-surface": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#3d4947",
+                    "surface-container-high": "#e6e8ea",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary-container": "#586377",
+                    "primary": "#00685f",
+                    "primary-container": "#008378",
+                    "surface": "#f7f9fb",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-container": "#f5fff6",
+                    "on-background": "#191c1e",
+                    "tertiary": "#006947",
+                    "on-primary-fixed-variant": "#005049",
+                    "secondary": "#545f73",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#00201d",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-container": "#d5e0f8",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#4edea3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body min-h-screen selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<main class="flex flex-col lg:flex-row min-h-screen w-full overflow-hidden">
+<!-- Top Section (Branding & Visual) -->
+<section class="relative lg:w-1/2 flex flex-col items-center justify-center p-8 lg:p-16 bg-surface-container-low overflow-hidden">
+<!-- Decorative Background Elements -->
+<div class="absolute top-[-10%] right-[-10%] w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute bottom-[-5%] left-[-5%] w-80 h-80 bg-tertiary/5 rounded-full blur-3xl"></div>
+<div class="relative z-10 flex flex-col items-center text-center space-y-8">
+<!-- Branding from JSON -->
+<div class="flex flex-col items-center">
+<span class="text-3xl font-black tracking-tighter text-primary mb-2 font-headline">ClinicalSanctuary</span>
+<div class="h-1 w-12 bg-primary-container rounded-full"></div>
+</div>
+<!-- Hero Illustration Container -->
+<div class="relative w-64 h-64 lg:w-80 lg:h-80 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/10 rounded-xl blur-2xl transform rotate-6"></div>
+<div class="absolute inset-0 bg-tertiary/10 rounded-xl blur-2xl transform -rotate-3"></div>
+<div class="w-full h-full glass-panel rounded-xl flex items-center justify-center shadow-[0_16px_48px_rgba(25,28,30,0.06)] border border-outline-variant/15">
+<img class="w-48 h-48 object-contain" data-alt="3D render of a minimalist laboratory flask and floating molecular structures in soft teal and white tones on a clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNUk9jbifuJ9ZDmGPTOpanvNRD6aVACBtPfxdSIHkTdSGukwnivnFmjSI-94sZRJI_2s0fFGiBKfOgwhBzjNxfkDNrhvvEOJvo9IyF9RQ5WaRDcGp8BoGjAYWi_bkl1VmLHiqk73k6WnNAkCGhDTukKbK17_M-SDM0T_mxUTIvGxcOfdV16BJqsSq9qAA2Hmko4HXFBfWIcNRwhOnsueVzfHMzA5T5tOFWqh3RQhkazL6915pF_zIkhm0YEi9JNBKoMobF1_qc4eYT"/>
+</div>
+</div>
+<div class="space-y-4">
+<h1 class="font-headline font-extrabold text-4xl lg:text-5xl tracking-tight text-on-surface leading-tight">
+                        Smart Pharmacy <span class="text-primary">Management</span>
+</h1>
+<p class="text-on-surface-variant text-lg max-w-sm mx-auto font-medium">
+                        Unified ecosystem for pharmaceutical precision and patient-centric operations.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Bottom/Right Section (Form) -->
+<section class="lg:w-1/2 flex items-center justify-center p-6 lg:p-24 bg-surface-container-lowest">
+<div class="w-full max-w-md space-y-10">
+<div class="space-y-2">
+<h2 class="text-3xl font-headline font-bold tracking-tight text-on-surface">Staff Authentication</h2>
+<p class="text-on-surface-variant font-medium">Please enter your clinical credentials to proceed.</p>
+</div>
+<form class="space-y-6">
+<!-- Username Field -->
+<div class="space-y-2">
+<label class="text-sm font-semibold tracking-wide text-on-surface-variant ml-1 uppercase" for="username">Staff Identifier</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="person">person</span>
+</div>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-highest border-none rounded-lg focus:ring-2 focus:ring-primary/20 transition-all font-medium text-on-surface placeholder:text-outline/60" id="username" name="username" placeholder="e.g. pharmacist_admin" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center ml-1">
+<label class="text-sm font-semibold tracking-wide text-on-surface-variant uppercase" for="password">Secure Key</label>
+<a class="text-xs font-bold text-primary hover:text-primary-container transition-colors uppercase tracking-widest" href="#">Forgot?</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="lock">lock</span>
+</div>
+<input class="w-full pl-12 pr-12 py-4 bg-surface-container-highest border-none rounded-lg focus:ring-2 focus:ring-primary/20 transition-all font-medium text-on-surface placeholder:text-outline/60" id="password" name="password" placeholder="••••••••" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-4 flex items-center text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Options -->
+<div class="flex items-center space-x-3 ml-1">
+<div class="relative flex items-center">
+<input class="w-5 h-5 rounded-md border-outline-variant text-primary focus:ring-primary/20" id="remember" type="checkbox"/>
+</div>
+<label class="text-sm font-medium text-on-surface-variant cursor-pointer" for="remember">Stay authenticated on this terminal</label>
+</div>
+<!-- Action Button -->
+<div class="pt-4">
+<button class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold text-lg rounded-lg shadow-[0_8px_20px_rgba(0,104,95,0.25)] hover:shadow-[0_12px_28px_rgba(0,104,95,0.35)] active:scale-[0.98] transition-all duration-200 flex items-center justify-center space-x-2 group" type="submit">
+<span>Authorize Access</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Support Footer -->
+<div class="pt-8 text-center">
+<p class="text-sm text-on-surface-variant/70">
+                        System authorized for clinical use only. 
+                        <br/>
+<span class="font-semibold text-on-surface">Need assistance?</span> <a class="text-primary underline underline-offset-4 decoration-primary/30" href="#">Contact IT Support</a>
+</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Invisible Metadata for Image Generation Context -->
+<div aria-hidden="true" class="hidden">
+<span data-icon="person">person</span>
+<span data-icon="lock">lock</span>
+<span data-icon="visibility">visibility</span>
+<span data-icon="arrow_forward">arrow_forward</span>
+</div>
+</body></html>

@@ -1,0 +1,13 @@
+use pharmacy_db;
+select * from users;
+select * from customers;
+select * from suppliers;
+select * from medicines;
+select * from purchases;
+select * from sales;
+select * from prescriptions;
+select * from expiry_alerts;
+select * from reports;
+select * from api;
+select * from login;
+select * from register;
